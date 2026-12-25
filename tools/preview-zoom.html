@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { margin: 0; background: #b3a088; font-family: monospace; color: #1a1413; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; align-items: flex-end; }
+  .card { background: #b9a68d; border: 1px solid #9b886f; padding: 4px 6px; text-align: center; }
+  .card canvas { image-rendering: pixelated; display: block; }
+  .card span { font-size: 12px; font-weight: bold; }
+</style></head>
+<body>
+<div class="wrap" id="root"></div>
+<script src="../js/sprite-engine.js"></script>
+<script src="../js/sprites-units-a.js"></script>
+<script src="../js/sprites-units-b.js"></script>
+<script src="../js/sprites-world.js" onerror="void 0"></script>
+<script>
+  const names = ['commander','scout','mite','strider','bulwark','fixer','rotor','panzer','phantom','titan'];
+  if (window.ExtraPreviewNames) names.push(...window.ExtraPreviewNames);
+  const root = document.getElementById('root');
+  const team = +(new URLSearchParams(location.search).get('team') || 0);
+  for (const n of names) {
+    if (!Sprites.names().includes(n)) continue;
+    const s = Sprites.get(n, team, 4);
+    const card = document.createElement('div'); card.className = 'card';
+    card.appendChild(s.canvas);
+    const label = document.createElement('span'); label.textContent = n; card.appendChild(label);
+    root.appendChild(card);
+  }
+</script>
+</body></html>
